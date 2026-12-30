@@ -17,12 +17,15 @@
   <!-- Verificação de Domínio Meta -->
   <meta name="facebook-domain-verification" content="no6a45agkuryo8o53w2vsgac4ytevm">
 
-  <!-- Antecipa conexão com servidores da Meta para o Pixel carregar mais rápido no 4G -->
+  <!-- Antecipa conexão com servidores da Meta e Google Fonts -->
   <link rel="preconnect" href="https://connect.facebook.net" crossorigin>
   <link rel="dns-prefetch" href="https://www.facebook.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@800;900&display=swap" rel="stylesheet">
 
-  <!-- O truque do cache está aqui: ?v=5 -->
-  <link rel="stylesheet" href="style.css?v=5">
+  <!-- Cache atualizado para ?v=6 -->
+  <link rel="stylesheet" href="style.css?v=6">
 
   <!-- Meta Pixel Code -->
   <script>
@@ -47,59 +50,61 @@
 
   <div class="bg" aria-hidden="true"></div>
 
+  <!-- Faixa vermelha fixa no topo -->
+  <div class="top-bar">
+    🔥 APROVEITE AGORA AS MELHORES PROMOÇÕES DE 2026
+  </div>
+
   <main class="hero">
-    <div class="brand-badge"><span class="dot" aria-hidden="true"></span> RASTREIO DE OFERTAS 24/7</div>
+    <h1 class="title">
+      🚨 RASTREIO DE OFERTAS
+      <span>100% GRATUITO 🚨</span>
+    </h1>
 
-    <h1 class="title">Caçadores de <span>Ofertas</span></h1>
+    <!-- Carrossel central com cards laterais aparecendo -->
+    <div class="carousel-wrapper">
+      <div class="carousel-track" id="carouselTrack" aria-label="Ofertas recentes do grupo"></div>
+      <div class="carousel-dots" id="carouselDots"></div>
+    </div>
 
-    <p class="subtitle">
-      Garimpamos <b>promoções relâmpago e cupons verificados</b> nas maiores lojas do Brasil, todos os dias.
-      <br><br>
-      <span style="color: var(--teal); font-weight: 600;">Ofertas flash e descontos limitados duram poucos minutos. Quem está no VIP aproveita primeiro!</span>
+    <p class="mid-pitch">
+      Produtos pela <b>METADE DO PREÇO</b> ⚡
     </p>
 
+    <!-- CTA Botões (WhatsApp principal + Telegram secundário) -->
+    <div class="cta-wrap">
+      <div class="cta-group">
+        <button class="cta-btn-wpp" onclick="entrarNoGrupo('whatsapp', this)" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a5.22 5.22 0 0 0-.571-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+          <span class="btn-title">ENTRAR NO GRUPO</span>
+        </button>
+
+        <button class="cta-btn-tg" onclick="entrarNoGrupo('telegram', this)" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.888-.666 3.473-1.513 5.79-2.511 6.95-2.995 3.307-1.374 3.997-1.615 4.449-1.621z"/></svg>
+          <span class="btn-title">PREFERE TELEGRAM? ENTRE AQUI</span>
+        </button>
+      </div>
+      <div class="cta-sub">✓ ACESSO 100% GRATUITO · VAGAS LIBERADAS HOJE</div>
+      <div class="scroll-down-hint">▾ veja o que você recebe</div>
+    </div>
+  </main>
+
+  <!-- Lojas + Garantias -->
+  <section class="section" id="beneficios">
+    <div class="stores-label">Monitoramos 24h nas maiores lojas do Brasil</div>
     <div class="stores-row">
       <div class="store-chip">
         <img src="topo-amazon.png" alt="Amazon" style="height: 20px;" decoding="async">
       </div>
       <div class="store-chip">
-        <img src="topo-ml.png" alt="Mercado Livre" style="height: 38px;" decoding="async">
+        <img src="topo-ml.png" alt="Mercado Livre" style="height: 32px;" decoding="async">
       </div>
       <div class="store-chip">
-        <img src="topo-shopee.png" alt="Shopee" style="height: 38px;" decoding="async">
+        <img src="topo-shopee.png" alt="Shopee" style="height: 32px;" decoding="async">
       </div>
       <div class="store-chip">
         <img src="topo-shein.png" alt="SHEIN" style="height: 18px;" decoding="async">
       </div>
-    </div>
-
-    <!-- Scanner Radar Dinâmico -->
-    <div class="monitor-wrap" aria-hidden="true">
-      <div class="m-ring r1"></div>
-      <div class="m-ring r2"></div>
-      <div class="m-ring r3"></div>
-      <div class="m-sweep"></div>
-      <div class="m-pulse"></div>
-
-      <!-- Centro do radar com as logos -->
-      <div class="m-core">
-        <img src="radar-amazon.png" alt="" class="scanner-logo sl-1" decoding="async">
-        <img src="radar-ml.png" alt="" class="scanner-logo sl-2" decoding="async">
-        <img src="radar-shopee.png" alt="" class="scanner-logo sl-3" decoding="async">
-        <img src="radar-shein.png" alt="" class="scanner-logo sl-4" decoding="async">
-      </div>
-
-      <!-- Porcentagens ao redor do centro -->
-      <div class="discount-pop dp-1">-80%</div>
-      <div class="discount-pop dp-2">-90%</div>
-      <div class="discount-pop dp-3">-70%</div>
-      <div class="discount-pop dp-4">-50%</div>
-
-      <!-- Tags flutuantes nas bordas -->
-      <div class="m-tag mt1">OFF</div>
-      <div class="m-tag mt2">VIP</div>
-      <div class="m-tag mt3">CUPOM</div>
-      <div class="m-tag mt4">LIVE</div>
     </div>
 
     <div class="trust-grid">
@@ -122,30 +127,9 @@
         <b>Saia quando quiser</b>com um clique
       </div>
     </div>
+  </section>
 
-    <!-- CTA Botões (WhatsApp e Telegram) -->
-    <div class="cta-wrap">
-      <div class="cta-group">
-        <button class="cta-btn-wpp" onclick="entrarNoGrupo('whatsapp', this)" type="button">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a5.22 5.22 0 0 0-.571-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
-          <div class="btn-text">
-            <span class="btn-title">ENTRAR NO WHATSAPP</span>
-            <span class="btn-sub">Vagas liberadas hoje</span>
-          </div>
-        </button>
-
-        <button class="cta-btn-tg" onclick="entrarNoGrupo('telegram', this)" type="button">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.888-.666 3.473-1.513 5.79-2.511 6.95-2.995 3.307-1.374 3.997-1.615 4.449-1.621z"/></svg>
-          <div class="btn-text">
-            <span class="btn-title">ENTRAR NO TELEGRAM</span>
-            <span class="btn-sub">Canal VIP Oficial</span>
-          </div>
-        </button>
-      </div>
-      <div class="cta-sub">🔒 Ambiente seguro — não pedimos senha ou dados</div>
-    </div>
-  </main>
-
+  <!-- Galeria de provas reais que você já tinha -->
   <section class="section" id="prova">
     <div class="section-head">
       <h2 class="section-title">Ofertas reais, enviadas no grupo</h2>
@@ -172,26 +156,19 @@
     <div class="scroll-hint">Deslize para ver mais ofertas 👉</div>
   </section>
 
+  <!-- CTA Final -->
   <section class="final">
     <h2 class="section-title">Pronto para parar de pagar caro?</h2>
-
-    <!-- CTA Botões Final -->
     <div class="cta-wrap">
       <div class="cta-group">
         <button class="cta-btn-wpp" onclick="entrarNoGrupo('whatsapp', this)" type="button">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a5.22 5.22 0 0 0-.571-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
-          <div class="btn-text">
-            <span class="btn-title">ENTRAR NO WHATSAPP</span>
-            <span class="btn-sub">Vagas liberadas hoje</span>
-          </div>
+          <span class="btn-title">ENTRAR NO GRUPO</span>
         </button>
 
         <button class="cta-btn-tg" onclick="entrarNoGrupo('telegram', this)" type="button">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.888-.666 3.473-1.513 5.79-2.511 6.95-2.995 3.307-1.374 3.997-1.615 4.449-1.621z"/></svg>
-          <div class="btn-text">
-            <span class="btn-title">ENTRAR NO TELEGRAM</span>
-            <span class="btn-sub">Canal VIP Oficial</span>
-          </div>
+          <span class="btn-title">PREFERE TELEGRAM? ENTRE AQUI</span>
         </button>
       </div>
     </div>
@@ -199,12 +176,199 @@
 
   <footer>
     <p>© 2026 Caçadores de Ofertas. Todos os direitos reservados.</p>
-    <p style="margin-top: 10px; font-size: 9px; opacity: 0.4; max-width: 600px; margin-left: auto; margin-right: auto; line-height: 1.4;">
+    <p class="disclaimer">
       Este site não é afiliado, endossado ou patrocinado por Meta Inc., Facebook, Amazon, Mercado Livre, Shopee ou SHEIN. Os logotipos e marcas comerciais pertencem aos seus respectivos proprietários. O intuito deste site é compartilhar promoções públicas da internet.
     </p>
   </footer>
 
   <script>
+    // =========================================================
+    // 1. LISTA DE OFERTAS DO CARROSSEL (Edite só aqui!)
+    //    Salve as imagens na pasta "img/" ou ajuste os nomes
+    // =========================================================
+    const ofertas = [
+      {
+        imagem: "img/flamengo.jpg",
+        desconto: "30% OFF",
+        titulo: "CAMISA FLAMENGO NO PRECINHO",
+        descricao: "Camisa Flamengo 2026/27 Oficial",
+        precoDe: "229,99",
+        precoPor: "R$ 161,00",
+        cupom: "Alerta enviado no Grupo VIP"
+      },
+      {
+        imagem: "img/mizuno.jpg",
+        desconto: "70% OFF",
+        titulo: "DESCONTO ABSURDO NO MIZUNO",
+        descricao: "Tênis Mizuno 12S Cinza/Laranja",
+        precoDe: "529,90",
+        precoPor: "R$ 159,90",
+        cupom: "Alerta enviado no Grupo VIP"
+      },
+      {
+        imagem: "img/whey.jpg",
+        desconto: "33% OFF",
+        titulo: "WHEY GROWTH 1KG EM OFERTA",
+        descricao: "Whey Growth Basic 1kg Sabor Morango",
+        precoDe: "104,90",
+        precoPor: "R$ 69,99",
+        cupom: "Alerta enviado no Grupo VIP"
+      },
+      {
+        imagem: "img/adidas.jpg",
+        desconto: "32% OFF",
+        titulo: "CAMISA ADIDAS COM DESCONTO",
+        descricao: "Camisa Adidas Entrada26 Preta",
+        precoDe: "149,99",
+        precoPor: "R$ 101,99",
+        cupom: "Alerta enviado no Grupo VIP"
+      },
+      {
+        imagem: "img/shorts.jpg",
+        desconto: "43% OFF",
+        titulo: "MENOS DE R$ 19 CADA SHORT",
+        descricao: "Kit 4 Shorts Tactel Masculino",
+        precoDe: "131,48",
+        precoPor: "R$ 74,94",
+        cupom: "Alerta enviado no Grupo VIP"
+      },
+      {
+        imagem: "img/powerbank.jpg",
+        desconto: "46% OFF",
+        titulo: "POWER BANK 20.000MAH",
+        descricao: "Carregador Portátil Hardline 22.5W",
+        precoDe: "129,90",
+        precoPor: "R$ 69,97",
+        cupom: "Alerta enviado no Grupo VIP"
+      },
+      {
+        imagem: "img/airfryer.jpg",
+        desconto: "54% OFF",
+        titulo: "AIR FRYER PELA METADE DO PREÇO",
+        descricao: "Fritadeira Cadence 4,2L 1350W",
+        precoDe: "399,00",
+        precoPor: "R$ 183,99",
+        cupom: "Alerta enviado no Grupo VIP"
+      },
+      {
+        imagem: "img/chapinha.jpg",
+        desconto: "65% OFF",
+        titulo: "CHAPINHA 2 EM 1 COM 65% OFF",
+        descricao: "Chapinha Profissional Rose Gold",
+        precoDe: "258,00",
+        precoPor: "R$ 90,00",
+        cupom: "Alerta enviado no Grupo VIP"
+      },
+      {
+        imagem: "img/cadeira.jpg",
+        desconto: "67% OFF",
+        titulo: "CADEIRA DE ESCRITÓRIO BARATA",
+        descricao: "Cadeira Escritório Begonia Preta",
+        precoDe: "360,93",
+        precoPor: "R$ 119,99",
+        cupom: "Alerta enviado no Grupo VIP"
+      },
+      {
+        imagem: "img/asics.jpg",
+        desconto: "70% OFF",
+        titulo: "ASICS REVELATION POR R$ 99",
+        descricao: "Tênis Asics Revelation Marinho/Rosa",
+        precoDe: "333,00",
+        precoPor: "R$ 99,90",
+        cupom: "Alerta enviado no Grupo VIP"
+      }
+    ];
+
+    // =========================================================
+    // 2. MOTOR DO CARROSSEL (Centralização + Auto-Play + Dots)
+    // =========================================================
+    const track = document.getElementById('carouselTrack');
+    const dotsContainer = document.getElementById('carouselDots');
+    let currentIndex = 0;
+    let autoPlayTimer = null;
+
+    ofertas.forEach((item, index) => {
+      const card = document.createElement('article');
+      card.className = 'offer-card' + (index === 0 ? ' active' : '');
+      card.innerHTML = `
+        <div class="offer-img-box">
+          <img src="${item.imagem}" alt="${item.descricao}" loading="${index < 2 ? 'eager' : 'lazy'}" decoding="async">
+          <span class="offer-badge">${item.desconto}</span>
+        </div>
+        <div class="offer-headline">${item.titulo}</div>
+        <div class="offer-desc">${item.descricao}</div>
+        <div class="offer-price">
+          De: <span class="old">${item.precoDe}</span> | Por: <span class="new">${item.precoPor}</span>
+        </div>
+        <div class="offer-coupon">⚠️ ${item.cupom}</div>
+      `;
+      track.appendChild(card);
+
+      const dot = document.createElement('button');
+      dot.className = 'carousel-dot' + (index === 0 ? ' active' : '');
+      dot.type = 'button';
+      dot.setAttribute('aria-label', 'Ver oferta ' + (index + 1));
+      dot.addEventListener('click', () => goToSlide(index));
+      dotsContainer.appendChild(dot);
+    });
+
+    const cards = Array.from(track.querySelectorAll('.offer-card'));
+    const dots = Array.from(dotsContainer.querySelectorAll('.carousel-dot'));
+
+    function updateActiveState(index) {
+      currentIndex = index;
+      cards.forEach((c, i) => c.classList.toggle('active', i === index));
+      dots.forEach((d, i) => d.classList.toggle('active', i === index));
+    }
+
+    function goToSlide(index) {
+      const target = cards[index];
+      if (!target) return;
+      const offset = target.offsetLeft - (track.clientWidth - target.clientWidth) / 2;
+      track.scrollTo({ left: offset, behavior: 'smooth' });
+      updateActiveState(index);
+    }
+
+    let scrollTimeout;
+    track.addEventListener('scroll', () => {
+      clearTimeout(scrollTimeout);
+      scrollTimeout = setTimeout(() => {
+        const trackCenter = track.scrollLeft + track.clientWidth / 2;
+        let closestIndex = 0;
+        let minDistance = Infinity;
+        cards.forEach((card, i) => {
+          const cardCenter = card.offsetLeft + card.clientWidth / 2;
+          const dist = Math.abs(trackCenter - cardCenter);
+          if (dist < minDistance) {
+            minDistance = dist;
+            closestIndex = i;
+          }
+        });
+        updateActiveState(closestIndex);
+      }, 60);
+    });
+
+    function startAutoPlay() {
+      stopAutoPlay();
+      autoPlayTimer = setInterval(() => {
+        const next = (currentIndex + 1) % cards.length;
+        goToSlide(next);
+      }, 3800);
+    }
+
+    function stopAutoPlay() {
+      if (autoPlayTimer) clearInterval(autoPlayTimer);
+    }
+
+    track.addEventListener('touchstart', stopAutoPlay, { passive: true });
+    track.addEventListener('mousedown', stopAutoPlay);
+    track.addEventListener('touchend', () => setTimeout(startAutoPlay, 5000), { passive: true });
+
+    startAutoPlay();
+
+    // =========================================================
+    // 3. REDIRECIONAMENTO + META PIXEL (Original preservado)
+    // =========================================================
     const linksWhatsapp = [
       "https://chat.whatsapp.com/J8TsEpCZe0A1FynOuFpUlm"
     ];
