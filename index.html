@@ -279,20 +279,21 @@
       }
     ];
 
-    // =========================================================
-    // 2. MOTOR DO CARROSSEL (Centralização + Auto-Play + Dots)
+   // =========================================================
+    // 2. MOTOR DO CARROSSEL (Começa no meio + Auto-Play + Dots)
     // =========================================================
     const track = document.getElementById('carouselTrack');
     const dotsContainer = document.getElementById('carouselDots');
-    let currentIndex = 0;
+    const startIndex = Math.floor(ofertas.length / 2);
+    let currentIndex = startIndex;
     let autoPlayTimer = null;
 
     ofertas.forEach((item, index) => {
       const card = document.createElement('article');
-      card.className = 'offer-card' + (index === 0 ? ' active' : '');
+      card.className = 'offer-card' + (index === startIndex ? ' active' : '');
       card.innerHTML = `
         <div class="offer-img-box">
-          <img src="${item.imagem}" alt="${item.descricao}" loading="${index < 2 ? 'eager' : 'lazy'}" decoding="async">
+          <img src="${item.imagem}" alt="${item.descricao}" loading="${Math.abs(index - startIndex) <= 1 ? 'eager' : 'lazy'}" decoding="async">
           <span class="offer-badge">${item.desconto}</span>
         </div>
         <div class="offer-headline">${item.titulo}</div>
@@ -305,7 +306,7 @@
       track.appendChild(card);
 
       const dot = document.createElement('button');
-      dot.className = 'carousel-dot' + (index === 0 ? ' active' : '');
+      dot.className = 'carousel-dot' + (index === startIndex ? ' active' : '');
       dot.type = 'button';
       dot.setAttribute('aria-label', 'Ver oferta ' + (index + 1));
       dot.addEventListener('click', () => goToSlide(index));
@@ -321,11 +322,11 @@
       dots.forEach((d, i) => d.classList.toggle('active', i === index));
     }
 
-    function goToSlide(index) {
+    function goToSlide(index, instant = false) {
       const target = cards[index];
       if (!target) return;
       const offset = target.offsetLeft - (track.clientWidth - target.clientWidth) / 2;
-      track.scrollTo({ left: offset, behavior: 'smooth' });
+      track.scrollTo({ left: offset, behavior: instant ? 'auto' : 'smooth' });
       updateActiveState(index);
     }
 
@@ -364,7 +365,11 @@
     track.addEventListener('mousedown', stopAutoPlay);
     track.addEventListener('touchend', () => setTimeout(startAutoPlay, 5000), { passive: true });
 
-    startAutoPlay();
+    // Posiciona instantaneamente no card do meio ao carregar a página
+    requestAnimationFrame(() => {
+      goToSlide(startIndex, true);
+      startAutoPlay();
+    });
 
     // =========================================================
     // 3. REDIRECIONAMENTO + META PIXEL (Original preservado)
