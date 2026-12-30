@@ -18,6 +18,7 @@
   <link rel="icon" type="image/png" href="img/logo.png">
   <link rel="apple-touch-icon" href="img/logo.png">
   <meta property="og:image" content="https://cacadoresdebugs.com.br/img/logo.png">
+
   <!-- Verificação de Domínio Meta -->
   <meta name="facebook-domain-verification" content="no6a45agkuryo8o53w2vsgac4ytevm">
 
@@ -29,12 +30,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@800;900&display=swap" rel="stylesheet">
 
-  <!-- Cache atualizado para ?v=7 -->
-  <link rel="stylesheet" href="style.css?v=7">
+  <!-- Cache atualizado para ?v=8 -->
+  <link rel="stylesheet" href="style.css?v=8">
 
   <!-- =========================================================
        META PIXEL CODE
-       (ID atual mantido; troque por SEU_META_PIXEL_ID se mudar)
        ========================================================= -->
   <script>
     !function(f,b,e,v,n,t,s)
@@ -78,6 +78,17 @@
 
   <!-- ================= PRIMEIRA DOBRA (MOBILE-FIRST) ================= -->
   <main class="hero">
+    <img
+      src="img/logo.png"
+      alt="Caçadores de Bugs"
+      class="hero-logo"
+      width="62"
+      height="62"
+      loading="eager"
+      fetchpriority="high"
+      decoding="async"
+    >
+
     <h1 class="title">
       RASTREIO DE OFERTAS
       <span>100% GRATUITO</span>
@@ -162,11 +173,6 @@
       <p class="section-desc">Veja exatamente o formato direto das mensagens que chegam no WhatsApp todos os dias — sem spam.</p>
     </div>
 
-    <!--
-      FÁCIL DE TROCAR POR PRINTS REAIS DEPOIS:
-      Basta trocar o bloco <div class="wa-msg-card"> por
-      <div class="wa-print-wrap"><img src="img/seu-print.jpg" alt="Oferta no grupo" loading="lazy"></div>
-    -->
     <div class="wa-grid" id="waProofGrid"></div>
     <div class="scroll-hint wa-mobile-hint">Deslize para ver mais mensagens 👉</div>
   </section>
@@ -278,7 +284,6 @@
 
     // =========================================================
     // 2. LISTA DE OFERTAS DO CARROSSEL INICIAL
-    //    (Preços padronizados com "R$" em todos os cards)
     // =========================================================
     const ofertas = [
       {
@@ -483,9 +488,7 @@
     });
 
     // =========================================================
-    // 4. MOCKUPS ESTILO WHATSAPP REAL (AMAZON, ML, SHOPEE, SHEIN)
-    //    Para trocar por prints reais depois, basta substituir a
-    //    renderização abaixo por <img> dos seus prints.
+    // 4. MOCKUPS ESTILO WHATSAPP REAL (COM A LOGO DO GRUPO)
     // =========================================================
     const mensagensWhatsapp = [
       {
@@ -540,7 +543,9 @@
       card.className = 'wa-phone-frame';
       card.innerHTML = `
         <div class="wa-chat-header">
-          <div class="wa-avatar" aria-hidden="true">CB</div>
+          <div class="wa-avatar" aria-hidden="true">
+            <img src="img/logo.png" alt="" loading="lazy" decoding="async">
+          </div>
           <div class="wa-header-info">
             <span class="wa-group-name">Caçadores de Bugs · ${msg.loja}</span>
             <span class="wa-group-status">Ofertas verificadas diariamente</span>
@@ -620,21 +625,18 @@
         }
       }
 
-      // Disparo seguro Meta Pixel
       if (typeof fbq === 'function') {
         fbq('track', 'Lead', {
           content_name: plataforma === 'whatsapp' ? 'Grupo WhatsApp' : 'Canal Telegram'
         });
       }
 
-      // Disparo seguro Google Tag (GA4 / Google Ads)
       if (typeof gtag === 'function') {
         gtag('event', 'generate_lead', {
           method: plataforma === 'whatsapp' ? 'WhatsApp' : 'Telegram'
         });
       }
 
-      // Atraso de 300ms para garantir envio do evento antes de sair
       setTimeout(function() {
         window.location.href = destino;
         setTimeout(restaurarBotoes, 3000);
